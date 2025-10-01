@@ -55,6 +55,7 @@ import {
 } from '../asset-graph/Utils';
 import {PipelineSelector} from '../graphql/types';
 import {AssetLaunchpad} from '../launchpad/LaunchpadRoot';
+import {DagsterTag} from '../runs/RunTag';
 import {LaunchPipelineExecutionMutationVariables} from '../runs/types/RunUtils.types';
 import {testId} from '../testing/testId';
 import {numberFormatter} from '../ui/formatters';
@@ -769,7 +770,10 @@ export function executionParamsForAssetJob(
   return {
     mode: 'default',
     executionMetadata: {
-      tags: tags.map((t) => pick(t, ['key', 'value'])),
+      tags: [
+        ...tags.map((t) => pick(t, ['key', 'value'])),
+        {key: DagsterTag.JobName, value: jobName},
+      ],
     },
     runConfigData: '{}',
     selector: {

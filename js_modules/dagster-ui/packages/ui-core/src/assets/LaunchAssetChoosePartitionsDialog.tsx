@@ -330,6 +330,11 @@ const LaunchAssetChoosePartitionsDialogBody = ({
   const onLaunchAsBackfill = async () => {
     const backfillTags = tagsWithUIExecutionTags(tags);
 
+    // Add job_name tag if we have a job-based target
+    if (target.type === 'job') {
+      backfillTags.push({key: DagsterTag.JobName, value: target.jobName});
+    }
+
     // Add runConfigData if we have saved configuration
     const runConfigData = savedConfig?.runConfigYaml || undefined;
 
